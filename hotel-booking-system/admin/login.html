@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Staff sign-in — B&R Mountain Lodge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="login-body">
+
+<main class="login-card">
+  <img class="brand-mark login-mark" src="/images/logo1.png" alt="">
+  <p class="login-eyebrow">Staff area</p>
+  <h1>B&R Mountain Lodge</h1>
+  <p class="login-note">For Front Desk Staff and Administrators. This area only opens on the hotel's own computer.</p>
+
+  <form id="loginForm">
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" maxlength="64" required autofocus>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+    </div>
+    <p class="form-error" id="loginError" role="alert" hidden></p>
+    <button class="btn btn-primary login-btn" type="submit" id="loginBtn">Sign in</button>
+  </form>
+
+  <a class="login-back" href="/">&larr; Back to the public website</a>
+</main>
+
+<script src="/admin/login.js"></script>
+</body>
+</html>

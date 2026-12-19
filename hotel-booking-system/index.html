@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B&R Mountain Lodge — Room Booking</title>
+<meta name="description" content="Blossom & Rise Mountain Lodge room booking system — check availability, browse rooms, and manage bookings.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ Navigation Bar ============ -->
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="#home" class="brand">
+      <img class="brand-mark" src="images/logo1.png" alt="B&R Mountain Lodge logo">
+      <span class="brand-name">B&R Mountain Lodge</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#availability" class="nav-link">Availability</a>
+      <a href="#rooms" class="nav-link">Rooms</a>
+      <a href="#facilities" class="nav-link">Facilities</a>
+      <a href="#recommend" class="nav-link">Room Recommendation</a>
+      <a href="#my-booking" class="nav-link">My Booking</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ LAYER 1: INTRODUCTION ============ -->
+<section class="intro" id="home">
+  <div class="intro-inner">
+    <p class="intro-eyebrow">Blossom & Rise Mountain Lodge</p>
+    <h1 class="intro-title">Rise with Hope,<br>Blossom in His Time.</h1>
+    <p class="intro-sub">Mabuhay! Blossom & Rise Mountain Lodge represents a place where people can rest, find hope, grow, and appreciate the beauty of God's creation.</p>
+    <div class="intro-actions">
+      <a href="#rooms" class="btn btn-primary">Explore Rooms</a>
+      <a href="#recommend" class="btn btn-secondary">Find Your Room</a>
+    </div>
+  </div>
+  <p class="intro-tagline">La Trinidad, Benguet.</p>
+  <a href="#slideshow" class="scroll-cue" aria-label="Scroll down">
+    <span></span>
+  </a>
+</section>
+
+<!-- ============ LAYER 2: HERO SLIDESHOW ============ -->
+<section class="slideshow" id="slideshow">
+  <div class="slides" id="slides">
+
+    <div class="slide is-active" style="background-image:url('images/slide-1-lobby.jpg')">
+      <div class="slide-scrim"></div>
+      <div class="slide-content">
+        <h2>A Stay Designed Around You</h2>
+        <p>Relax in thoughtfully designed rooms with modern comforts.</p>
+        <a href="#rooms" class="btn btn-outline">View Rooms</a>
+      </div>
+    </div>
+
+    <div class="slide" style="background-image:url('images/slide-2-room.jpg')">
+      <div class="slide-scrim"></div>
+      <div class="slide-content">
+        <h2>Comfort in Every Room</h2>
+        <p>Choose from rooms designed for individuals, couples, families, and groups.</p>
+        <a href="#rooms" class="btn btn-outline">See Our Rooms</a>
+      </div>
+    </div>
+
+    <div class="slide" style="background-image:url('images/slide-3-pool.jpg')">
+      <div class="slide-scrim"></div>
+      <div class="slide-content">
+        <h2>Everything You Need</h2>
+        <p>Enjoy convenient facilities and amenities throughout your stay.</p>
+        <a href="#facilities" class="btn btn-outline">Browse Facilities</a>
+      </div>
+    </div>
+
+    <div class="slide" style="background-image:url('images/slide-4-gym.jpg')">
+      <div class="slide-scrim"></div>
+      <div class="slide-content">
+        <h2>Find Your Perfect Room</h2>
+        <p>Let our room recommendation system help you find a room based on your needs.</p>
+        <a href="#recommend" class="btn btn-outline">Get a Recommendation</a>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="slide-arrow slide-arrow-prev" id="slidePrev" aria-label="Previous slide">&#10094;</button>
+  <button class="slide-arrow slide-arrow-next" id="slideNext" aria-label="Next slide">&#10095;</button>
+
+  <div class="slide-dots" id="slideDots"></div>
+</section>
+
+<main>
+
+  <!-- ============ ABOUT / HOTEL INFORMATION ============ -->
+  <section class="section" id="about">
+    <div class="section-inner">
+      <p class="section-eyebrow">Welcome</p>
+      <h2 class="section-title">About the Lodge</h2>
+      <p class="section-lead">Blossom & Rise Mountain Lodge is a quiet retreat set among gardens and mountain air. Choose a room that suits your trip, check when it is free, and reserve it in a few steps &mdash; no account needed.</p>
+
+      <div class="info-grid">
+        <div class="info-card"><h3>Check-in</h3><p>From 2:00 PM</p></div>
+        <div class="info-card"><h3>Check-out</h3><p>By 12:00 noon</p></div>
+        <div class="info-card"><h3>Reception</h3><p>Open 24 hours</p></div>
+        <div class="info-card"><h3>Payment</h3><p>Pay online by GCash, Maya or bank transfer. A 50% deposit confirms your reservation.</p></div>
+        <div class="info-card"><h3>Length of stay</h3><p>Up to 5 nights per booking. Staying longer? Simply book again from your check-out date.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AVAILABILITY ============ -->
+  <section class="section section-cream" id="availability">
+    <div class="section-inner">
+      <p class="section-eyebrow">Plan your stay</p>
+      <h2 class="section-title">Check Room Availability</h2>
+
+      <form class="availability-form" id="availabilityForm">
+        <div class="field">
+          <label for="checkIn">Check-in</label>
+          <input type="date" id="checkIn" name="checkIn" required>
+        </div>
+        <div class="field">
+          <label for="checkOut">Check-out</label>
+          <input type="date" id="checkOut" name="checkOut" required>
+        </div>
+        <div class="field">
+          <label for="guestCount">Guests</label>
+          <select id="guestCount" name="guestCount">
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5">5+ Guests</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="roomCount">Rooms</label>
+          <select id="roomCount" name="roomCount">
+            <option value="1" selected>1 Room</option>
+            <option value="2">2 Rooms</option>
+            <option value="3">3 Rooms</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary field-submit">Search</button>
+      </form>
+
+      <div class="availability-results" id="availabilityResults"></div>
+    </div>
+  </section>
+
+  <!-- ============ ROOMS (one section: a mini slideshow with each room's information) ============ -->
+  <section class="section" id="rooms">
+    <div class="section-inner">
+      <p class="section-eyebrow">Our rooms</p>
+      <h2 class="section-title">Rooms & Rates</h2>
+      <p class="section-lead">Browse our rooms one by one: see the rate, who it fits and what is included, then book it.</p>
+
+      <div class="filter-bar" id="roomFilterBar">
+        <button class="filter-chip active" data-filter="all">All Rooms</button>
+        <button class="filter-chip" data-filter="Single">Single</button>
+        <button class="filter-chip" data-filter="Double">Double</button>
+        <button class="filter-chip" data-filter="Twin">Twin</button>
+        <button class="filter-chip" data-filter="Deluxe">Deluxe</button>
+        <button class="filter-chip" data-filter="Family">Family</button>
+        <button class="filter-chip" data-filter="Suite">Suite</button>
+      </div>
+
+      <div class="room-slideshow" id="roomSlideshow" tabindex="0" aria-roledescription="carousel" aria-label="Rooms">
+        <button class="rs-arrow" id="roomPrev" type="button" aria-label="Previous room">&#8249;</button>
+        <div class="rs-stage" id="roomSlide" aria-live="polite"></div>
+        <button class="rs-arrow" id="roomNext" type="button" aria-label="Next room">&#8250;</button>
+      </div>
+      <div class="rs-dots" id="roomDots"></div>
+    </div>
+  </section>
+
+  <!-- ============ FACILITIES ============ -->
+  <section class="section section-cream" id="facilities">
+    <div class="section-inner">
+      <p class="section-eyebrow">In every stay</p>
+      <h2 class="section-title">Room Facilities</h2>
+      <p class="section-lead">Select a room to see exactly which facilities are included.</p>
+
+      <div class="facilities-layout">
+        <div class="facility-grid" id="facilityGrid"></div>
+
+        <aside class="facility-lookup">
+          <label for="facilityRoomSelect">Check a room's facilities</label>
+          <select id="facilityRoomSelect"></select>
+          <div class="facility-lookup-result" id="facilityLookupResult"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROOM RECOMMENDATION ============ -->
+  <section class="section" id="recommend">
+    <div class="section-inner">
+      <p class="section-eyebrow">Not sure what to book?</p>
+      <h2 class="section-title">Find Your Perfect Room</h2>
+      <p class="section-lead">Tell us what you need and we'll match you with the rooms that fit best.</p>
+
+      <div class="recommend-layout">
+        <form class="recommend-form" id="recommendForm">
+          <div class="field">
+            <label for="recGuests">Number of guests</label>
+            <select id="recGuests">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5+</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="recBudget">Budget</label>
+            <select id="recBudget">
+              <option value="2000">Under &#8369;2,000</option>
+              <option value="3000" selected>&#8369;2,000 &ndash; &#8369;3,000</option>
+              <option value="5000">&#8369;3,000 &ndash; &#8369;5,000</option>
+              <option value="999999">&#8369;5,000+</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="recType">Preferred room type</label>
+            <select id="recType">
+              <option value="Any" selected>Any</option>
+              <option value="Single">Single</option>
+              <option value="Double">Double</option>
+              <option value="Twin">Twin</option>
+              <option value="Deluxe">Deluxe</option>
+              <option value="Family">Family</option>
+              <option value="Suite">Suite</option>
+            </select>
+          </div>
+
+          <fieldset class="field field-checks">
+            <legend>Preferred facilities</legend>
+            <div class="check-grid" id="recFacilityChecks"></div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primary field-submit">Recommend a Room</button>
+        </form>
+
+        <div class="recommend-results" id="recommendResults">
+          <p class="recommend-placeholder">Your recommended rooms will appear here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MY BOOKING ============ -->
+  <section class="section section-cream" id="my-booking">
+    <div class="section-inner">
+      <p class="section-eyebrow">Already booked?</p>
+      <h2 class="section-title">My Booking</h2>
+      <p class="section-lead">Enter your booking reference and the email you booked with to finish a payment, pay your balance, see your receipt, or book again.</p>
+      <form class="availability-form lookup-form" id="lookupForm">
+        <div class="field">
+          <label for="lookupRef">Booking reference</label>
+          <input type="text" id="lookupRef" required placeholder="BK-1001" maxlength="20" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="lookupEmail">Email</label>
+          <input type="email" id="lookupEmail" required placeholder="you@example.com" maxlength="120">
+        </div>
+        <button type="submit" class="btn btn-primary field-submit">Find My Booking</button>
+      </form>
+      <div id="lookupResult"></div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+
+  <section class="section section-midnight" id="contact">
+    <div class="section-inner">
+      <p class="section-eyebrow section-eyebrow-light">Get in touch</p>
+      <h2 class="section-title section-title-light">Contact Us</h2>
+      <p class="section-lead section-lead-light">Questions about a stay, or need help with a reservation? Our reception team is happy to help.</p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Visit us</h3>
+          <p>Upper Ambiong<br>La Trinidad, Benguet<br>Philippines<br>16.43° N, 120.61° E</p>
+        </div>
+        <div class="contact-card">
+          <h3>Call</h3>
+          <p>+63 916 381 3091<br>+63 962 262 3850<br>+63 985 906 1856</p>
+        </div>
+        <div class="contact-card">
+          <h3>Email</h3>
+          <p>jadrianleonardo@gmail.com<br>wanadiadey@gmail.com<br>judevincent@gmail.com</p>
+        </div>
+        <div class="contact-card">
+          <h3>Reception hours</h3>
+          <p>Open 24 hours, every day</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p class="brand-name">Blossom & Rise Mountain Lodge</p>
+      <p>Where comfort meets nature.</p>
+    </div>
+    <p class="footer-note">&copy; Blossom & Rise Mountain Lodge</p>
+  </div>
+</footer>
+
+<!-- ============ MODALS ============ -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="roomDetailModal">
+    <button class="modal-close" data-close-modal aria-label="Close">&times;</button>
+    <div id="roomDetailContent"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="bookingModalBackdrop">
+  <div class="modal" id="bookingModal">
+    <button class="modal-close" data-close-booking-modal aria-label="Close">&times;</button>
+    <h3>Book This Room</h3>
+    <p class="modal-sub" id="bookRoomSummary"></p>
+    <form id="bookingForm" class="modal-form">
+      <input type="hidden" id="bookRoomId">
+      <div class="field">
+        <label for="bookName">Full name</label>
+        <input type="text" id="bookName" required placeholder="Juan Dela Cruz">
+      </div>
+      <div class="field">
+        <label for="bookEmail">Email</label>
+        <input type="email" id="bookEmail" required placeholder="you@example.com">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="bookCheckIn">Check-in</label>
+          <input type="date" id="bookCheckIn" required>
+        </div>
+        <div class="field">
+          <label for="bookCheckOut">Check-out</label>
+          <input type="date" id="bookCheckOut" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="bookGuests">Number of guests</label>
+        <input type="number" id="bookGuests" min="1" value="2" required>
+      </div>
+      <p class="modal-estimate" id="bookEstimate" aria-live="polite"></p>
+      <p class="hint-note" id="bookRules">Up to 5 nights per booking. Your room is confirmed once you pay on the next step.</p>
+      <button type="submit" class="btn btn-primary field-submit">Continue to Payment</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="paymentModalBackdrop">
+  <div class="modal modal-wide" id="paymentModal">
+    <button class="modal-close" data-close-payment-modal aria-label="Close">&times;</button>
+    <h3 id="payTitle">Complete your payment</h3>
+    <p class="modal-sub" id="paySummary"></p>
+    <p class="hold-banner" id="payHold"></p>
+    <div class="pay-grid">
+      <div class="pay-choices">
+        <fieldset class="pay-fieldset">
+          <legend>How much would you like to pay now?</legend>
+          <div id="payOptions" class="pay-options"></div>
+        </fieldset>
+        <fieldset class="pay-fieldset">
+          <legend>Pay with</legend>
+          <div id="payMethods" class="pay-methods"></div>
+        </fieldset>
+      </div>
+      <div class="pay-qr">
+        <div class="qr-box" id="payQr"></div>
+        <p class="pay-amount" id="payAmount"></p>
+        <div class="pay-account" id="payAccount"></div>
+      </div>
+    </div>
+    <p class="hint-note">Scan the QR code or send the amount to the account shown, then press the button below. Your booking is confirmed and your receipt appears as soon as the payment is confirmed.</p>
+    <button type="button" class="btn btn-primary field-submit" id="payConfirmBtn">I've paid &mdash; confirm my payment</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="receiptModalBackdrop">
+  <div class="modal" id="receiptModal">
+    <button class="modal-close" data-close-receipt-modal aria-label="Close">&times;</button>
+    <div id="receiptContent"></div>
+    <div class="receipt-actions">
+      <button type="button" class="btn btn-ghost" id="receiptPrint">Print / Save as PDF</button>
+      <button type="button" class="btn btn-primary" data-close-receipt-modal>Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="js/rooms.js"></script>
+<script src="js/recommendations.js"></script>
+<script src="js/api.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/payment.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
